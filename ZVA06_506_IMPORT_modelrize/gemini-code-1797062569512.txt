@@ -1,0 +1,20 @@
+*&---------------------------------------------------------------------*
+*& Report ZVA06_506_IMPORT_ALV_2
+*&---------------------------------------------------------------------*
+*& Description: 顯示 ZVA05_506 資料並提供 Excel 匯入按鈕（模組化版本）
+*&---------------------------------------------------------------------*
+REPORT zva06_506_import_alv_2
+.
+
+INCLUDE zva06_506_import_alv_2_top.  " 全域型別、資料表與變數宣告
+INCLUDE zva06_506_import_alv_2_sel.  " 選擇畫面與按鈕定義
+INCLUDE zva06_506_import_alv_2_f01.  " 事件處理與業務邏輯子常式
+
+INITIALIZATION.
+  PERFORM frm_init_screen.
+
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM frm_init_alv.
+
+AT SELECTION-SCREEN.
+  PERFORM frm_handle_user_command.

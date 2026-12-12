@@ -1,0 +1,22 @@
+*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_TOP
+*&---------------------------------------------------------------------*
+TYPE-POOLS: icon, truxs.
+
+TABLES: sscrfields, zva05_506.
+
+TYPES: BEGIN OF ty_excel,
+         audat(50) TYPE c,
+         auart(50) TYPE c,
+         vbeln(50) TYPE c,
+         posnr(50) TYPE c,
+       END OF ty_excel.
+
+TYPES: tt_excel TYPE STANDARD TABLE OF ty_excel,
+       tt_save  TYPE STANDARD TABLE OF zva05_506.
+
+DATA: gt_out      TYPE STANDARD TABLE OF zva05_506,
+      go_dock     TYPE REF TO cl_gui_docking_container,
+      go_grid     TYPE REF TO cl_gui_alv_grid,
+      gt_fieldcat TYPE lvc_t_fcat,
+      gs_layout   TYPE lvc_s_layo.

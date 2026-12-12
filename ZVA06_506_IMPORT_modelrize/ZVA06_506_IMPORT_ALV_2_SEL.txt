@@ -1,0 +1,9 @@
+*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_SEL
+*&---------------------------------------------------------------------*
+SELECTION-SCREEN FUNCTION KEY 1.
+
+SELECTION-SCREEN BEGIN OF LINE.
+  SELECTION-SCREEN PUSHBUTTON 1(22) pb_imp USER-COMMAND imp_xls.
+  SELECTION-SCREEN COMMENT 25(56) gv_hint.
+SELECTION-SCREEN END OF LINE.

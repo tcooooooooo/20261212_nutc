@@ -1,0 +1,326 @@
+*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_F01
+*&---------------------------------------------------------------------*
+
+*&---------------------------------------------------------------------*
+*& Form frm_init_screen
+*&---------------------------------------------------------------------*
+FORM frm_init_screen.
+  DATA: ls_functxt TYPE smp_dyntxt.
+
+  ls_functxt-icon_id   = icon_import.
+  ls_functxt-icon_text = '匯入 Excel'.
+  ls_functxt-quickinfo = '選擇 Excel 檔案匯入 ZVA05_506'.
+  sscrfields-functxt_01 = ls_functxt.
+
+  CONCATENATE icon_import '匯入 Excel' INTO pb_imp SEPARATED BY space.
+  gv_hint = '點擊左側「匯入 Excel」按鈕上傳檔案，下方即時顯示 ZVA05_506 資料。'.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_handle_user_command
+*&---------------------------------------------------------------------*
+FORM frm_handle_user_command.
+  CASE sscrfields-ucomm.
+    WHEN 'FC01' OR 'IMP_XLS'.
+      CLEAR sscrfields-ucomm.
+      PERFORM frm_process_import.
+  ENDCASE.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_process_import
+*&---------------------------------------------------------------------*
+FORM frm_process_import.
+  DATA: lv_filename TYPE rlgrap-filename,
+        lt_excel    TYPE tt_excel,
+        lt_save     TYPE tt_save,
+        lv_subrc    TYPE sy-subrc.
+
+  " 1. 開啟檔案對話框挑選 Excel
+  PERFORM frm_select_excel_file CHANGING lv_filename lv_subrc.
+  IF lv_subrc <> 0 OR lv_filename IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  " 2. 讀取 Excel 檔案內容至內表
+  PERFORM frm_read_excel_data USING lv_filename CHANGING lt_excel lv_subrc.
+  IF lv_subrc <> 0.
+    RETURN.
+  ENDIF.
+
+  " 3. 清洗並轉換欄位格式（日期、大寫、前導零）
+  PERFORM frm_convert_excel_data USING lt_excel CHANGING lt_save.
+  IF lt_save IS INITIAL.
+    MESSAGE 'Excel 檔案中沒有可匯入的有效資料列' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  " 4. 寫入資料庫並即時刷新 ALV 畫面
+  PERFORM frm_save_to_db USING lt_save CHANGING lv_subrc.
+  IF lv_subrc = 0.
+    PERFORM frm_load_data.
+    IF go_grid IS BOUND.
+      go_grid->refresh_table_display( ).
+    ENDIF.
+  ENDIF.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_select_excel_file
+*&---------------------------------------------------------------------*
+FORM frm_select_excel_file CHANGING cv_filename TYPE rlgrap-filename
+                                    cv_subrc    TYPE sy-subrc.
+  DATA: lt_files TYPE filetable,
+        ls_file  TYPE file_table,
+        lv_rc    TYPE i.
+
+  CLEAR: cv_filename, cv_subrc.
+
+  CALL METHOD cl_gui_frontend_services=>file_open_dialog
+    EXPORTING
+      window_title            = '請選擇要匯入的 Excel 檔案'
+      default_extension       = 'xlsx'
+      file_filter             = 'Excel 檔案 (*.xlsx;*.xls)|*.xlsx;*.xls|所有檔案 (*.*)|*.*'
+    CHANGING
+      file_table              = lt_files
+      rc                      = lv_rc
+    EXCEPTIONS
+      file_open_dialog_failed = 1
+      cntl_error              = 2
+      error_no_gui            = 3
+      not_supported_by_gui    = 4
+      OTHERS                  = 5.
+
+  IF sy-subrc <> 0 OR lt_files IS INITIAL.
+    cv_subrc = 4.
+    RETURN.
+  ENDIF.
+
+  READ TABLE lt_files INTO ls_file INDEX 1.
+  cv_filename = ls_file-filename.
+  cv_subrc    = 0.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_read_excel_data
+*&---------------------------------------------------------------------*
+FORM frm_read_excel_data USING    iv_filename TYPE rlgrap-filename
+                         CHANGING ct_excel    TYPE tt_excel
+                                  cv_subrc    TYPE sy-subrc.
+  DATA: lt_raw TYPE truxs_t_text_data.
+
+  CLEAR: ct_excel, cv_subrc.
+
+  CALL FUNCTION 'TEXT_CONVERT_XLS_TO_SAP'
+    EXPORTING
+      i_line_header        = 'X'
+      i_tab_raw_data       = lt_raw
+      i_filename           = iv_filename
+    TABLES
+      i_tab_converted_data = ct_excel
+    EXCEPTIONS
+      conversion_failed    = 1
+      OTHERS               = 2.
+
+  IF sy-subrc <> 0.
+    cv_subrc = sy-subrc.
+    MESSAGE '讀取 Excel 檔案失敗，請確認檔案未處於鎖定狀態或格式是否正確' TYPE 'E'.
+    RETURN.
+  ENDIF.
+
+  cv_subrc = 0.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_convert_excel_data
+*&---------------------------------------------------------------------*
+FORM frm_convert_excel_data USING    it_excel TYPE tt_excel
+                            CHANGING ct_save  TYPE tt_save.
+  DATA: ls_excel TYPE ty_excel,
+        ls_save  TYPE zva05_506.
+
+  CLEAR ct_save.
+
+  LOOP AT it_excel INTO ls_excel.
+    IF ls_excel IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    CLEAR ls_save.
+
+    " 轉換憑證日期 AUDAT（主鍵不可為空）
+    PERFORM frm_convert_date USING ls_excel-audat CHANGING ls_save-audat.
+    IF ls_save-audat IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    " 轉換銷售憑證類型 AUART
+    CONDENSE ls_excel-auart NO-GAPS.
+    TRANSLATE ls_excel-auart TO UPPER CASE.
+    ls_save-auart = ls_excel-auart.
+
+    " 轉換銷售憑證 VBELN（自動補前導零至 10 碼）
+    CONDENSE ls_excel-vbeln NO-GAPS.
+    IF ls_excel-vbeln IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          input  = ls_excel-vbeln
+        IMPORTING
+          output = ls_save-vbeln.
+    ENDIF.
+
+    " 轉換項目 POSNR（自動補前導零至 6 碼）
+    CONDENSE ls_excel-posnr NO-GAPS.
+    IF ls_excel-posnr IS NOT INITIAL.
+      IF ls_excel-posnr CO '0123456789'.
+        UNPACK ls_excel-posnr TO ls_save-posnr.
+      ELSE.
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+          EXPORTING
+            input  = ls_excel-posnr
+          IMPORTING
+            output = ls_save-posnr.
+      ENDIF.
+    ENDIF.
+
+    APPEND ls_save TO ct_save.
+  ENDLOOP.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_convert_date
+*&---------------------------------------------------------------------*
+FORM frm_convert_date USING    iv_raw_date TYPE c
+                      CHANGING cv_audat    TYPE zva05_506-audat.
+  DATA: lv_str  TYPE string,
+        lv_y    TYPE string,
+        lv_m    TYPE string,
+        lv_d    TYPE string,
+        lv_days TYPE i,
+        lv_base TYPE d VALUE '18991230'.
+
+  CLEAR cv_audat.
+  lv_str = iv_raw_date.
+  CONDENSE lv_str NO-GAPS.
+
+  IF lv_str IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  IF lv_str CA '/'.
+    SPLIT lv_str AT '/' INTO lv_y lv_m lv_d.
+    IF strlen( lv_m ) = 1.
+      CONCATENATE '0' lv_m INTO lv_m.
+    ENDIF.
+    IF strlen( lv_d ) = 1.
+      CONCATENATE '0' lv_d INTO lv_d.
+    ENDIF.
+    CONCATENATE lv_y lv_m lv_d INTO cv_audat.
+  ELSEIF lv_str CA '-'.
+    SPLIT lv_str AT '-' INTO lv_y lv_m lv_d.
+    IF strlen( lv_m ) = 1.
+      CONCATENATE '0' lv_m INTO lv_m.
+    ENDIF.
+    IF strlen( lv_d ) = 1.
+      CONCATENATE '0' lv_d INTO lv_d.
+    ENDIF.
+    CONCATENATE lv_y lv_m lv_d INTO cv_audat.
+  ELSEIF strlen( lv_str ) = 8 AND lv_str CO '0123456789'.
+    cv_audat = lv_str.
+  ELSEIF lv_str CO '0123456789'.
+    lv_days  = lv_str.
+    cv_audat = lv_base + lv_days.
+  ENDIF.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_save_to_db
+*&---------------------------------------------------------------------*
+FORM frm_save_to_db USING    it_save  TYPE tt_save
+                    CHANGING cv_subrc TYPE sy-subrc.
+  DATA: lv_count TYPE i,
+        lv_msg   TYPE string.
+
+  MODIFY zva05_506 FROM TABLE it_save.
+  cv_subrc = sy-subrc.
+
+  IF cv_subrc = 0.
+    COMMIT WORK AND WAIT.
+    lv_count = lines( it_save ).
+    lv_msg = |成功匯入 { lv_count } 筆資料至 ZVA05_506！|.
+    MESSAGE lv_msg TYPE 'S'.
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE '寫入資料表 ZVA05_506 時發生錯誤' TYPE 'E'.
+  ENDIF.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_init_alv
+*&---------------------------------------------------------------------*
+FORM frm_init_alv.
+  PERFORM frm_load_data.
+
+  IF go_dock IS INITIAL.
+    CREATE OBJECT go_dock
+      EXPORTING
+        repid     = sy-repid
+        dynnr     = sy-dynnr
+        side      = cl_gui_docking_container=>dock_at_bottom
+        extension = 2000.
+
+    CREATE OBJECT go_grid
+      EXPORTING
+        i_parent = go_dock.
+
+    PERFORM frm_build_fieldcat.
+
+    gs_layout-zebra      = abap_true.
+    gs_layout-cwidth_opt = abap_true.
+
+    CALL METHOD go_grid->set_table_for_first_display
+      EXPORTING
+        is_layout       = gs_layout
+      CHANGING
+        it_outtab       = gt_out
+        it_fieldcatalog = gt_fieldcat.
+  ENDIF.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_load_data
+*&---------------------------------------------------------------------*
+FORM frm_load_data.
+  CLEAR gt_out.
+  SELECT *
+    FROM zva05_506
+    INTO TABLE gt_out.
+
+  SORT gt_out BY audat vbeln posnr.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_build_fieldcat
+*&---------------------------------------------------------------------*
+FORM frm_build_fieldcat.
+  CLEAR gt_fieldcat.
+  PERFORM frm_add_fcat USING 'AUDAT' '憑證日期'.
+  PERFORM frm_add_fcat USING 'AUART' '銷售憑證類型'.
+  PERFORM frm_add_fcat USING 'VBELN' '銷售憑證'.
+  PERFORM frm_add_fcat USING 'POSNR' '項目'.
+ENDFORM.
+
+*&---------------------------------------------------------------------*
+*& Form frm_add_fcat
+*&---------------------------------------------------------------------*
+FORM frm_add_fcat USING iv_fieldname TYPE lvc_s_fcat-fieldname
+                        iv_coltext   TYPE lvc_s_fcat-coltext.
+  DATA: ls_fcat TYPE lvc_s_fcat.
+
+  ls_fcat-fieldname = iv_fieldname.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = iv_fieldname.
+  ls_fcat-coltext   = iv_coltext.
+  APPEND ls_fcat TO gt_fieldcat.
+ENDFORM.
