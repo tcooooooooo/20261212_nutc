@@ -22,7 +22,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
     header {
       background: linear-gradient(135deg, #0854a0 0%, #0a6ed1 100%);
@@ -32,9 +32,9 @@
       box-shadow: 0 2px 10px rgba(0,0,0,0.1);
     }
     header h1 { font-size: 2rem; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
-    header p { opacity: 0.9; font-size: 1rem; }
+    header p { opacity: 0.92; font-size: 1rem; }
     .container {
-      max-width: 1020px;
+      max-width: 1040px;
       margin: 2rem auto;
       padding: 0 1.25rem;
     }
@@ -42,42 +42,51 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.5rem;
+      padding: 1.6rem;
       margin-bottom: 1.5rem;
       box-shadow: 0 2px 6px rgba(29,45,62,0.04);
     }
     .card h2 {
       font-size: 1.25rem;
       color: var(--primary-dark);
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       border-bottom: 2px solid var(--accent);
       padding-bottom: 0.5rem;
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.95rem;
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
     }
-    th, td {
-      text-align: left;
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid var(--border);
+    .stage-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: #fafbfd;
     }
-    th { background: var(--accent); color: var(--primary-dark); }
+    .stage-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin: 0.45rem 0;
+    }
+    .stage-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
     .badge {
       display: inline-block;
       background: var(--accent);
       color: var(--primary-dark);
-      padding: 0.15rem 0.6rem;
+      padding: 0.15rem 0.65rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
     .tabs {
       display: flex;
       gap: 0.6rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
     }
     .tab-btn {
       border: 1px solid var(--border);
@@ -87,7 +96,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       transition: all 0.2s;
     }
     .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
@@ -101,9 +110,9 @@
     .note-box {
       background: var(--accent);
       border-left: 4px solid var(--primary);
-      padding: 0.9rem 1.1rem;
+      padding: 1rem 1.15rem;
       border-radius: 6px;
-      margin-bottom: 1rem;
+      margin-bottom: 1.1rem;
       font-size: 0.95rem;
     }
     .code-header {
@@ -130,12 +139,12 @@
     pre {
       background: var(--code-bg);
       color: var(--code-text);
-      padding: 1.1rem;
+      padding: 1.15rem;
       border-radius: 0 0 8px 8px;
       overflow-x: auto;
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.88rem;
-      line-height: 1.5;
+      line-height: 1.52;
     }
     footer {
       text-align: center;
@@ -149,53 +158,632 @@
 
 <header>
   <h1>[sharen sap abap] 學習筆記</h1>
-  <p>SAP SD 銷售憑證 ALV 報表開發實戰與版本演進紀錄</p>
+  <p>SAP SD 銷售憑證 ALV 報表開發、自訂資料表維護與 Excel 批次匯入實戰紀錄</p>
 </header>
 
 <div class="container">
   <div class="card">
-    <h2>版本演進總覽</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>版本</th>
-          <th>程式名稱</th>
-          <th>資料夾路徑</th>
-          <th>核心重點</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="badge">V1 基礎版</span></td>
-          <td><code>ZSD_SALES_DOC_REPORT</code></td>
-          <td><code>01_ZSD_SALES_DOC_REPORT</code></td>
-          <td>串接 VBAK / VBAP / VBKD，前導零轉換與基礎 SALV 輸出</td>
-        </tr>
-        <tr>
-          <td><span class="badge">V2 中文化</span></td>
-          <td><code>ZSD_SALES_DOC_REPORT_06_2</code></td>
-          <td><code>02_sales_traslation_CN</code></td>
-          <td>設定 ALV 中文欄位抬頭，改用 Selection Texts 維護條件畫面中文</td>
-        </tr>
-        <tr>
-          <td><span class="badge">V3 主檔擴充</span></td>
-          <td><code>ZSD_SALES_DOC_REPORT_06_3</code></td>
-          <td><code>03_addname_addmaterial</code></td>
-          <td>LEFT OUTER JOIN 串接 KNA1 客戶名稱與 MAKT 多語系物料名稱</td>
-        </tr>
-      </tbody>
-    </table>
+    <h2>專案階段演進總覽</h2>
+    <div class="overview-grid">
+      <div class="stage-box">
+        <span class="badge">V1 基礎查詢</span>
+        <h3>ZSD_SALES_DOC_REPORT</h3>
+        <p>目錄：<code>01_ZSD_SALES_DOC_REPORT</code><br>串接 VBAK / VBAP / VBKD，前導零補齊與基礎 SALV 報表輸出。</p>
+      </div>
+      <div class="stage-box">
+        <span class="badge">V2 畫面中文化</span>
+        <h3>ZSD_SALES_DOC_REPORT_06_2</h3>
+        <p>目錄：<code>02_sales_traslation_CN</code><br>設定 ALV 中文欄位抬頭，透過 Selection Texts 維護選擇畫面中文。</p>
+      </div>
+      <div class="stage-box">
+        <span class="badge">V3 主檔擴充</span>
+        <h3>ZSD_SALES_DOC_REPORT_06_3</h3>
+        <p>目錄：<code>03_addname_addmaterial</code><br>LEFT OUTER JOIN 串接 KNA1 客戶名稱與 MAKT 登入語系物料名稱。</p>
+      </div>
+      <div class="stage-box">
+        <span class="badge">V4 Excel 匯入與維護</span>
+        <h3>ZVA06_506_IMPORT_ALV</h3>
+        <p>目錄：<code>04_ZVA06_506_IMPORT_ALV</code><br>SE11 / SE54 建立 ZVA05_506 維護對話框，結合 CL_GUI_ALV_GRID 與 Excel 批次匯入。</p>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h2>程式碼與實戰筆記</h2>
+    <h2>程式碼與實戰排錯筆記</h2>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('v1', this)">V1：基礎銷售憑證報表</button>
+      <button class="tab-btn active" onclick="switchTab('v4', this)">V4：ZVA05_506 Excel 匯入與 ALV</button>
+      <button class="tab-btn" onclick="switchTab('v3', this)">V3：客戶與物料主檔擴充</button>
       <button class="tab-btn" onclick="switchTab('v2', this)">V2：ALV 與畫面中文化</button>
-      <button class="tab-btn" onclick="switchTab('v3', this)">V3：客戶名稱與物料名稱</button>
+      <button class="tab-btn" onclick="switchTab('v1', this)">V1：基礎銷售憑證報表</button>
     </div>
 
-    <div id="v1" class="panel active">
+    <div id="v4" class="panel active">
+      <div class="note-box">
+        <strong>實戰重點與排錯紀錄：</strong> 在 SE11 建立自訂資料表 <code>ZVA05_506</code> 後，若直接透過 SM30 維護出現 <code>SV037</code> 錯誤，需確認資料表設定為 <code>Display/Maintenance Allowed</code> 並啟動，再從 <strong>Utilities → Table Maintenance Generator</strong>（或交易碼 <code>SE54</code>）產生維護對話框。報表程式透過 <code>SELECTION-SCREEN PUSHBUTTON</code> 在畫面配置「匯入 Excel」實體按鈕，避免新版 SAP GUI 主題將工具列功能鍵收合；讀取 Excel 時使用 <code>TEXT_CONVERT_XLS_TO_SAP</code> 略過第一列標題，自動將斜線日期轉為 <code>YYYYMMDD</code> 並補齊 <code>VBELN</code> 與 <code>POSNR</code> 前導零，寫入資料庫後透過 <code>CL_GUI_DOCKING_CONTAINER</code> 與 <code>CL_GUI_ALV_GRID</code> 即時刷新顯示。
+      </div>
+      <div class="code-header">
+        <span>ZVA06_506_IMPORT_ALV.abap</span>
+        <button class="copy-btn" onclick="copyCode('code-v4', this)">複製程式碼</button>
+      </div>
+      <pre id="code-v4">*&---------------------------------------------------------------------*
+*& Report ZVA06_506_IMPORT_ALV
+*&---------------------------------------------------------------------*
+*& Description: 顯示 ZVA05_506 資料並提供畫面實體 Excel 匯入按鈕
+*&---------------------------------------------------------------------*
+REPORT zva06_506_import_alv.
+
+TYPE-POOLS: icon, truxs.
+
+TABLES: sscrfields, zva05_506.
+
+TYPES: BEGIN OF ty_excel,
+         audat(50) TYPE c,
+         auart(50) TYPE c,
+         vbeln(50) TYPE c,
+         posnr(50) TYPE c,
+       END OF ty_excel.
+
+DATA: gt_out      TYPE STANDARD TABLE OF zva05_506,
+      go_dock     TYPE REF TO cl_gui_docking_container,
+      go_grid     TYPE REF TO cl_gui_alv_grid,
+      gt_fieldcat TYPE lvc_t_fcat,
+      gs_layout   TYPE lvc_s_layo.
+
+SELECTION-SCREEN FUNCTION KEY 1.
+
+SELECTION-SCREEN BEGIN OF LINE.
+  SELECTION-SCREEN PUSHBUTTON 1(22) pb_imp USER-COMMAND imp_xls.
+  SELECTION-SCREEN COMMENT 25(56) gv_hint.
+SELECTION-SCREEN END OF LINE.
+
+INITIALIZATION.
+  DATA: ls_functxt TYPE smp_dyntxt.
+  ls_functxt-icon_id   = icon_import.
+  ls_functxt-icon_text = '匯入 Excel'.
+  ls_functxt-quickinfo = '選擇 Excel 檔案匯入 ZVA05_506'.
+  sscrfields-functxt_01 = ls_functxt.
+
+  CONCATENATE icon_import '匯入 Excel' INTO pb_imp SEPARATED BY space.
+  gv_hint = '點擊左側「匯入 Excel」按鈕上傳檔案，下方即時顯示 ZVA05_506 資料。'.
+
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM init_alv.
+
+AT SELECTION-SCREEN.
+  CASE sscrfields-ucomm.
+    WHEN 'FC01' OR 'IMP_XLS'.
+      CLEAR sscrfields-ucomm.
+      PERFORM import_excel.
+      PERFORM load_data.
+      IF go_grid IS BOUND.
+        go_grid->refresh_table_display( ).
+      ENDIF.
+  ENDCASE.
+
+FORM init_alv.
+  PERFORM load_data.
+
+  IF go_dock IS INITIAL.
+    CREATE OBJECT go_dock
+      EXPORTING
+        repid     = sy-repid
+        dynnr     = sy-dynnr
+        side      = cl_gui_docking_container=>dock_at_bottom
+        extension = 2000.
+
+    CREATE OBJECT go_grid
+      EXPORTING
+        i_parent = go_dock.
+
+    PERFORM build_fieldcat.
+
+    gs_layout-zebra      = abap_true.
+    gs_layout-cwidth_opt = abap_true.
+
+    CALL METHOD go_grid->set_table_for_first_display
+      EXPORTING
+        is_layout       = gs_layout
+      CHANGING
+        it_outtab       = gt_out
+        it_fieldcatalog = gt_fieldcat.
+  ENDIF.
+ENDFORM.
+
+FORM load_data.
+  CLEAR gt_out.
+  SELECT *
+    FROM zva05_506
+    INTO TABLE gt_out.
+
+  SORT gt_out BY audat vbeln posnr.
+ENDFORM.
+
+FORM build_fieldcat.
+  DATA: ls_fcat TYPE lvc_s_fcat.
+
+  CLEAR gt_fieldcat.
+
+  CLEAR ls_fcat.
+  ls_fcat-fieldname = 'AUDAT'.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = 'AUDAT'.
+  ls_fcat-coltext   = '憑證日期'.
+  APPEND ls_fcat TO gt_fieldcat.
+
+  CLEAR ls_fcat.
+  ls_fcat-fieldname = 'AUART'.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = 'AUART'.
+  ls_fcat-coltext   = '銷售憑證類型'.
+  APPEND ls_fcat TO gt_fieldcat.
+
+  CLEAR ls_fcat.
+  ls_fcat-fieldname = 'VBELN'.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = 'VBELN'.
+  ls_fcat-coltext   = '銷售憑證'.
+  APPEND ls_fcat TO gt_fieldcat.
+
+  CLEAR ls_fcat.
+  ls_fcat-fieldname = 'POSNR'.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = 'POSNR'.
+  ls_fcat-coltext   = '項目'.
+  APPEND ls_fcat TO gt_fieldcat.
+ENDFORM.
+
+FORM import_excel.
+  DATA: lt_files    TYPE filetable,
+        ls_file     TYPE file_table,
+        lv_rc       TYPE i,
+        lv_filename TYPE rlgrap-filename,
+        lt_raw      TYPE truxs_t_text_data,
+        lt_excel    TYPE STANDARD TABLE OF ty_excel,
+        ls_excel    TYPE ty_excel,
+        lt_save     TYPE STANDARD TABLE OF zva05_506,
+        ls_save     TYPE zva05_506,
+        lv_y        TYPE string,
+        lv_m        TYPE string,
+        lv_d        TYPE string,
+        lv_days     TYPE i,
+        lv_base     TYPE d VALUE '18991230',
+        lv_msg      TYPE string,
+        lv_count    TYPE i.
+
+  CALL METHOD cl_gui_frontend_services=>file_open_dialog
+    EXPORTING
+      window_title            = '請選擇要匯入的 Excel 檔案'
+      default_extension       = 'xlsx'
+      file_filter             = 'Excel 檔案 (*.xlsx;*.xls)|*.xlsx;*.xls|所有檔案 (*.*)|*.*'
+    CHANGING
+      file_table              = lt_files
+      rc                      = lv_rc
+    EXCEPTIONS
+      file_open_dialog_failed = 1
+      cntl_error              = 2
+      error_no_gui            = 3
+      not_supported_by_gui    = 4
+      OTHERS                  = 5.
+
+  IF sy-subrc <> 0 OR lt_files IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  READ TABLE lt_files INTO ls_file INDEX 1.
+  lv_filename = ls_file-filename.
+
+  CALL FUNCTION 'TEXT_CONVERT_XLS_TO_SAP'
+    EXPORTING
+      i_line_header        = 'X'
+      i_tab_raw_data       = lt_raw
+      i_filename           = lv_filename
+    TABLES
+      i_tab_converted_data = lt_excel
+    EXCEPTIONS
+      conversion_failed    = 1
+      OTHERS               = 2.
+
+  IF sy-subrc <> 0.
+    MESSAGE '讀取 Excel 檔案失敗，請確認檔案未處於鎖定狀態或格式是否正確' TYPE 'E'.
+    RETURN.
+  ENDIF.
+
+  LOOP AT lt_excel INTO ls_excel.
+    IF ls_excel IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    CLEAR ls_save.
+
+    CONDENSE ls_excel-audat NO-GAPS.
+    IF ls_excel-audat IS NOT INITIAL.
+      IF ls_excel-audat CA '/'.
+        SPLIT ls_excel-audat AT '/' INTO lv_y lv_m lv_d.
+        IF strlen( lv_m ) = 1.
+          CONCATENATE '0' lv_m INTO lv_m.
+        ENDIF.
+        IF strlen( lv_d ) = 1.
+          CONCATENATE '0' lv_d INTO lv_d.
+        ENDIF.
+        CONCATENATE lv_y lv_m lv_d INTO ls_save-audat.
+      ELSEIF ls_excel-audat CA '-'.
+        SPLIT ls_excel-audat AT '-' INTO lv_y lv_m lv_d.
+        IF strlen( lv_m ) = 1.
+          CONCATENATE '0' lv_m INTO lv_m.
+        ENDIF.
+        IF strlen( lv_d ) = 1.
+          CONCATENATE '0' lv_d INTO lv_d.
+        ENDIF.
+        CONCATENATE lv_y lv_m lv_d INTO ls_save-audat.
+      ELSEIF strlen( ls_excel-audat ) = 8 AND ls_excel-audat CO '0123456789'.
+        ls_save-audat = ls_excel-audat.
+      ELSEIF ls_excel-audat CO '0123456789'.
+        lv_days = ls_excel-audat.
+        ls_save-audat = lv_base + lv_days.
+      ENDIF.
+    ENDIF.
+
+    IF ls_save-audat IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    CONDENSE ls_excel-auart NO-GAPS.
+    TRANSLATE ls_excel-auart TO UPPER CASE.
+    ls_save-auart = ls_excel-auart.
+
+    CONDENSE ls_excel-vbeln NO-GAPS.
+    IF ls_excel-vbeln IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          input  = ls_excel-vbeln
+        IMPORTING
+          output = ls_save-vbeln.
+    ENDIF.
+
+    CONDENSE ls_excel-posnr NO-GAPS.
+    IF ls_excel-posnr IS NOT INITIAL.
+      IF ls_excel-posnr CO '0123456789'.
+        UNPACK ls_excel-posnr TO ls_save-posnr.
+      ELSE.
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+          EXPORTING
+            input  = ls_excel-posnr
+          IMPORTING
+            output = ls_save-posnr.
+      ENDIF.
+    ENDIF.
+
+    APPEND ls_save TO lt_save.
+  ENDLOOP.
+
+  IF lt_save IS INITIAL.
+    MESSAGE 'Excel 檔案中沒有可匯入的有效資料列' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  MODIFY zva05_506 FROM TABLE lt_save.
+  IF sy-subrc = 0.
+    COMMIT WORK AND WAIT.
+    lv_count = lines( lt_save ).
+    lv_msg = |成功匯入 { lv_count } 筆資料至 ZVA05_506！|.
+    MESSAGE lv_msg TYPE 'S'.
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE '寫入資料表 ZVA05_506 時發生錯誤' TYPE 'E'.
+  ENDIF.
+ENDFORM.</pre>
+    </div>
+
+    <div id="v3" class="panel">
+      <div class="note-box">
+        <strong>資料關聯重點：</strong> 透過 <code>LEFT OUTER JOIN kna1</code> 讀取客戶名稱（<code>NAME1</code>），並以 <code>LEFT OUTER JOIN makt ON p~matnr = m~matnr AND m~spras = @sy-langu</code> 依據目前登入語系帶出物料名稱（<code>MAKTX</code>），避免缺少主檔說明時訂單資料被過濾遺漏。
+      </div>
+      <div class="code-header">
+        <span>ZSD_SALES_DOC_REPORT_06_3.abap</span>
+        <button class="copy-btn" onclick="copyCode('code-v3', this)">複製程式碼</button>
+      </div>
+      <pre id="code-v3">*&---------------------------------------------------------------------*
+*& Report ZSD_SALES_DOC_REPORT_06_3
+*&---------------------------------------------------------------------*
+REPORT zsd_sales_doc_report_06_3.
+
+TABLES: vbak, vbap, vbkd.
+
+TYPES: BEGIN OF ty_out,
+         bstkd TYPE vbkd-bstkd,
+         audat TYPE vbak-audat,
+         auart TYPE vbak-auart,
+         vbeln TYPE vbak-vbeln,
+         posnr TYPE vbap-posnr,
+         kunnr TYPE vbak-kunnr,
+         name1 TYPE kna1-name1,
+         matnr TYPE vbap-matnr,
+         maktx TYPE makt-maktx,
+       END OF ty_out.
+
+DATA: gt_out TYPE STANDARD TABLE OF ty_out,
+      gs_out TYPE ty_out.
+
+SELECT-OPTIONS: s_bstkd FOR vbkd-bstkd,
+                s_audat FOR vbak-audat DEFAULT '20261005' TO '20261005',
+                s_auart FOR vbak-auart DEFAULT 'OR',
+                s_vbeln FOR vbak-vbeln,
+                s_posnr FOR vbap-posnr,
+                s_kunnr FOR vbak-kunnr.
+
+START-OF-SELECTION.
+  PERFORM get_data.
+  PERFORM display_alv.
+
+FORM get_data.
+  LOOP AT s_vbeln.
+    IF s_vbeln-low IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_vbeln-low
+        IMPORTING output = s_vbeln-low.
+    ENDIF.
+    IF s_vbeln-high IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_vbeln-high
+        IMPORTING output = s_vbeln-high.
+    ENDIF.
+    MODIFY s_vbeln.
+  ENDLOOP.
+
+  LOOP AT s_kunnr.
+    IF s_kunnr-low IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_kunnr-low
+        IMPORTING output = s_kunnr-low.
+    ENDIF.
+    IF s_kunnr-high IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_kunnr-high
+        IMPORTING output = s_kunnr-high.
+    ENDIF.
+    MODIFY s_kunnr.
+  ENDLOOP.
+
+  SELECT k~bstkd, a~audat, a~auart, a~vbeln, p~posnr, a~kunnr,
+         c~name1, p~matnr, m~maktx
+    FROM vbak AS a
+    INNER JOIN vbap AS p ON a~vbeln = p~vbeln
+    LEFT OUTER JOIN vbkd AS k
+      ON p~vbeln = k~vbeln AND ( k~posnr = p~posnr OR k~posnr = '000000' )
+    LEFT OUTER JOIN kna1 AS c ON a~kunnr = c~kunnr
+    LEFT OUTER JOIN makt AS m ON p~matnr = m~matnr AND m~spras = @sy-langu
+    WHERE a~audat IN @s_audat
+      AND a~auart IN @s_auart
+      AND a~vbeln IN @s_vbeln
+      AND p~posnr IN @s_posnr
+      AND a~kunnr IN @s_kunnr
+      AND k~bstkd IN @s_bstkd
+    INTO CORRESPONDING FIELDS OF TABLE @gt_out.
+
+  SORT gt_out BY vbeln posnr.
+  DELETE ADJACENT DUPLICATES FROM gt_out COMPARING vbeln posnr bstkd.
+ENDFORM.
+
+FORM display_alv.
+  DATA: lo_alv     TYPE REF TO cl_salv_table,
+        lo_columns TYPE REF TO cl_salv_columns_table,
+        lo_column  TYPE REF TO cl_salv_column_table,
+        lo_funcs   TYPE REF TO cl_salv_functions_list,
+        lx_msg     TYPE REF TO cx_salv_msg,
+        lx_not_fnd TYPE REF TO cx_salv_not_found.
+
+  IF gt_out IS INITIAL.
+    MESSAGE '查無符合條件的銷售憑證資料' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  TRY.
+      cl_salv_table=>factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
+      lo_funcs = lo_alv->get_functions( ).
+      lo_funcs->set_all( abap_true ).
+      lo_columns = lo_alv->get_columns( ).
+      lo_columns->set_optimize( abap_true ).
+
+      TRY.
+          lo_column ?= lo_columns->get_column( 'BSTKD' ).
+          lo_column->set_short_text( '客戶參考' ).
+          lo_column->set_medium_text( '客戶參考編號' ).
+          lo_column->set_long_text( '客戶參考編號' ).
+
+          lo_column ?= lo_columns->get_column( 'AUDAT' ).
+          lo_column->set_short_text( '憑證日期' ).
+          lo_column->set_medium_text( '憑證日期' ).
+          lo_column->set_long_text( '憑證日期' ).
+
+          lo_column ?= lo_columns->get_column( 'AUART' ).
+          lo_column->set_short_text( '單據類型' ).
+          lo_column->set_medium_text( '銷售憑證類型' ).
+          lo_column->set_long_text( '銷售憑證類型' ).
+
+          lo_column ?= lo_columns->get_column( 'VBELN' ).
+          lo_column->set_short_text( '銷售憑證' ).
+          lo_column->set_medium_text( '銷售憑證' ).
+          lo_column->set_long_text( '銷售憑證' ).
+
+          lo_column ?= lo_columns->get_column( 'POSNR' ).
+          lo_column->set_short_text( '項目' ).
+          lo_column->set_medium_text( '項目' ).
+          lo_column->set_long_text( '銷售憑證項目' ).
+
+          lo_column ?= lo_columns->get_column( 'KUNNR' ).
+          lo_column->set_short_text( '售達方' ).
+          lo_column->set_medium_text( '售達方' ).
+          lo_column->set_long_text( '售達方' ).
+
+          lo_column ?= lo_columns->get_column( 'NAME1' ).
+          lo_column->set_short_text( '客戶名稱' ).
+          lo_column->set_medium_text( '客戶名稱' ).
+          lo_column->set_long_text( '客戶名稱' ).
+
+          lo_column ?= lo_columns->get_column( 'MATNR' ).
+          lo_column->set_short_text( '物料編號' ).
+          lo_column->set_medium_text( '物料編號' ).
+          lo_column->set_long_text( '物料編號' ).
+
+          lo_column ?= lo_columns->get_column( 'MAKTX' ).
+          lo_column->set_short_text( '物料名稱' ).
+          lo_column->set_medium_text( '物料名稱' ).
+          lo_column->set_long_text( '物料名稱' ).
+        CATCH cx_salv_not_found INTO lx_not_fnd.
+      ENDTRY.
+
+      lo_alv->display( ).
+    CATCH cx_salv_msg INTO lx_msg.
+      MESSAGE lx_msg->get_text( ) TYPE 'E'.
+  ENDTRY.
+ENDFORM.</pre>
+    </div>
+
+    <div id="v2" class="panel">
+      <div class="note-box">
+        <strong>排錯紀錄與重點：</strong> 不可在 ABAP 程式中直接對系統內部產生的 <code>%_S_XXXX_%_%_APP_%-%-TEXT</code> 賦值（會報 Unknown Field 語法錯誤）。條件畫面的中文標籤應在 SE38 選單 <strong>Goto → Text elements → Selection texts</strong> 維護；ALV 欄位抬頭則透過 <code>SET_SHORT_TEXT / SET_MEDIUM_TEXT / SET_LONG_TEXT</code> 設定。
+      </div>
+      <div class="code-header">
+        <span>ZSD_SALES_DOC_REPORT_06_2.abap</span>
+        <button class="copy-btn" onclick="copyCode('code-v2', this)">複製程式碼</button>
+      </div>
+      <pre id="code-v2">*&---------------------------------------------------------------------*
+*& Report ZSD_SALES_DOC_REPORT_06_2
+*&---------------------------------------------------------------------*
+REPORT zsd_sales_doc_report_06_2.
+
+TABLES: vbak, vbap, vbkd.
+
+TYPES: BEGIN OF ty_out,
+         bstkd TYPE vbkd-bstkd,
+         audat TYPE vbak-audat,
+         auart TYPE vbak-auart,
+         vbeln TYPE vbak-vbeln,
+         posnr TYPE vbap-posnr,
+         kunnr TYPE vbak-kunnr,
+       END OF ty_out.
+
+DATA: gt_out TYPE STANDARD TABLE OF ty_out,
+      gs_out TYPE ty_out.
+
+SELECT-OPTIONS: s_bstkd FOR vbkd-bstkd,
+                s_audat FOR vbak-audat DEFAULT '20261005' TO '20261005',
+                s_auart FOR vbak-auart DEFAULT 'OR',
+                s_vbeln FOR vbak-vbeln,
+                s_posnr FOR vbap-posnr,
+                s_kunnr FOR vbak-kunnr.
+
+START-OF-SELECTION.
+  PERFORM get_data.
+  PERFORM display_alv.
+
+FORM get_data.
+  LOOP AT s_vbeln.
+    IF s_vbeln-low IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_vbeln-low
+        IMPORTING output = s_vbeln-low.
+    ENDIF.
+    IF s_vbeln-high IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_vbeln-high
+        IMPORTING output = s_vbeln-high.
+    ENDIF.
+    MODIFY s_vbeln.
+  ENDLOOP.
+
+  LOOP AT s_kunnr.
+    IF s_kunnr-low IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_kunnr-low
+        IMPORTING output = s_kunnr-low.
+    ENDIF.
+    IF s_kunnr-high IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING input  = s_kunnr-high
+        IMPORTING output = s_kunnr-high.
+    ENDIF.
+    MODIFY s_kunnr.
+  ENDLOOP.
+
+  SELECT k~bstkd, a~audat, a~auart, a~vbeln, p~posnr, a~kunnr
+    FROM vbak AS a
+    INNER JOIN vbap AS p ON a~vbeln = p~vbeln
+    LEFT OUTER JOIN vbkd AS k
+      ON p~vbeln = k~vbeln AND ( k~posnr = p~posnr OR k~posnr = '000000' )
+    WHERE a~audat IN @s_audat
+      AND a~auart IN @s_auart
+      AND a~vbeln IN @s_vbeln
+      AND p~posnr IN @s_posnr
+      AND a~kunnr IN @s_kunnr
+      AND k~bstkd IN @s_bstkd
+    INTO CORRESPONDING FIELDS OF TABLE @gt_out.
+
+  SORT gt_out BY vbeln posnr.
+  DELETE ADJACENT DUPLICATES FROM gt_out COMPARING vbeln posnr bstkd.
+ENDFORM.
+
+FORM display_alv.
+  DATA: lo_alv     TYPE REF TO cl_salv_table,
+        lo_columns TYPE REF TO cl_salv_columns_table,
+        lo_column  TYPE REF TO cl_salv_column_table,
+        lo_funcs   TYPE REF TO cl_salv_functions_list,
+        lx_msg     TYPE REF TO cx_salv_msg,
+        lx_not_fnd TYPE REF TO cx_salv_not_found.
+
+  IF gt_out IS INITIAL.
+    MESSAGE '查無符合條件的銷售憑證資料' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  TRY.
+      cl_salv_table=>factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
+      lo_funcs = lo_alv->get_functions( ).
+      lo_funcs->set_all( abap_true ).
+      lo_columns = lo_alv->get_columns( ).
+      lo_columns->set_optimize( abap_true ).
+
+      TRY.
+          lo_column ?= lo_columns->get_column( 'BSTKD' ).
+          lo_column->set_short_text( '客戶參考' ).
+          lo_column->set_medium_text( '客戶參考編號' ).
+          lo_column->set_long_text( '客戶參考編號' ).
+
+          lo_column ?= lo_columns->get_column( 'AUDAT' ).
+          lo_column->set_short_text( '憑證日期' ).
+          lo_column->set_medium_text( '憑證日期' ).
+          lo_column->set_long_text( '憑證日期' ).
+
+          lo_column ?= lo_columns->get_column( 'AUART' ).
+          lo_column->set_short_text( '單據類型' ).
+          lo_column->set_medium_text( '銷售憑證類型' ).
+          lo_column->set_long_text( '銷售憑證類型' ).
+
+          lo_column ?= lo_columns->get_column( 'VBELN' ).
+          lo_column->set_short_text( '銷售憑證' ).
+          lo_column->set_medium_text( '銷售憑證' ).
+          lo_column->set_long_text( '銷售憑證' ).
+
+          lo_column ?= lo_columns->get_column( 'POSNR' ).
+          lo_column->set_short_text( '項目' ).
+          lo_column->set_medium_text( '項目' ).
+          lo_column->set_long_text( '銷售憑證項目' ).
+
+          lo_column ?= lo_columns->get_column( 'KUNNR' ).
+          lo_column->set_short_text( '售達方' ).
+          lo_column->set_medium_text( '售達方' ).
+          lo_column->set_long_text( '售達方' ).
+        CATCH cx_salv_not_found INTO lx_not_fnd.
+      ENDTRY.
+
+      lo_alv->display( ).
+    CATCH cx_salv_msg INTO lx_msg.
+      MESSAGE lx_msg->get_text( ) TYPE 'E'.
+  ENDTRY.
+ENDFORM.</pre>
+    </div>
+
+    <div id="v1" class="panel">
       <div class="note-box">
         <strong>學習重點：</strong> 使用 <code>CONVERSION_EXIT_ALPHA_INPUT</code> 處理銷售憑證（VBELN）與售達方（KUNNR）前導零補齊，並透過 <code>CL_SALV_TABLE=>FACTORY</code> 快速建立可匯出 Excel 的 ALV 報表。
       </div>
@@ -203,9 +791,9 @@
         <span>ZSD_SALES_DOC_REPORT.abap</span>
         <button class="copy-btn" onclick="copyCode('code-v1', this)">複製程式碼</button>
       </div>
-      <pre id="code-v1">*&amp;---------------------------------------------------------------------*
-*&amp; Report ZSD_SALES_DOC_REPORT
-*&amp;---------------------------------------------------------------------*
+      <pre id="code-v1">*&---------------------------------------------------------------------*
+*& Report ZSD_SALES_DOC_REPORT
+*&---------------------------------------------------------------------*
 REPORT zsd_sales_doc_report.
 
 TABLES: vbak, vbap, vbkd.
@@ -291,323 +879,14 @@ FORM display_alv.
   ENDIF.
 
   TRY.
-      cl_salv_table=&gt;factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
-      lo_funcs = lo_alv-&gt;get_functions( ).
-      lo_funcs-&gt;set_all( abap_true ).
-      lo_columns = lo_alv-&gt;get_columns( ).
-      lo_columns-&gt;set_optimize( abap_true ).
-      lo_alv-&gt;display( ).
+      cl_salv_table=>factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
+      lo_funcs = lo_alv->get_functions( ).
+      lo_funcs->set_all( abap_true ).
+      lo_columns = lo_alv->get_columns( ).
+      lo_columns->set_optimize( abap_true ).
+      lo_alv->display( ).
     CATCH cx_salv_msg INTO lx_msg.
-      MESSAGE lx_msg-&gt;get_text( ) TYPE 'E'.
-  ENDTRY.
-ENDFORM.</pre>
-    </div>
-
-    <div id="v2" class="panel">
-      <div class="note-box">
-        <strong>排錯紀錄與重點：</strong> 不可在 ABAP 程式中直接對系統內部產生的 <code>%_S_XXXX_%_%_APP_%-%-TEXT</code> 賦值（會報 Unknown Field 語法錯誤）。條件畫面的中文標籤應在 SE38 選單 <strong>Goto &rarr; Text elements &rarr; Selection texts</strong> 維護；ALV 欄位抬頭則透過 <code>SET_SHORT_TEXT / SET_MEDIUM_TEXT / SET_LONG_TEXT</code> 設定。
-      </div>
-      <div class="code-header">
-        <span>ZSD_SALES_DOC_REPORT_06_2.abap</span>
-        <button class="copy-btn" onclick="copyCode('code-v2', this)">複製程式碼</button>
-      </div>
-      <pre id="code-v2">*&amp;---------------------------------------------------------------------*
-*&amp; Report ZSD_SALES_DOC_REPORT_06_2
-*&amp;---------------------------------------------------------------------*
-REPORT zsd_sales_doc_report_06_2.
-
-TABLES: vbak, vbap, vbkd.
-
-TYPES: BEGIN OF ty_out,
-         bstkd TYPE vbkd-bstkd,   " 客戶參考編號
-         audat TYPE vbak-audat,   " 憑證日期
-         auart TYPE vbak-auart,   " 銷售憑證類型
-         vbeln TYPE vbak-vbeln,   " 銷售憑證
-         posnr TYPE vbap-posnr,   " 項目
-         kunnr TYPE vbak-kunnr,   " 售達方
-       END OF ty_out.
-
-DATA: gt_out TYPE STANDARD TABLE OF ty_out,
-      gs_out TYPE ty_out.
-
-SELECT-OPTIONS: s_bstkd FOR vbkd-bstkd,
-                s_audat FOR vbak-audat DEFAULT '20261005' TO '20261005',
-                s_auart FOR vbak-auart DEFAULT 'OR',
-                s_vbeln FOR vbak-vbeln,
-                s_posnr FOR vbap-posnr,
-                s_kunnr FOR vbak-kunnr.
-
-START-OF-SELECTION.
-  PERFORM get_data.
-  PERFORM display_alv.
-
-FORM get_data.
-  LOOP AT s_vbeln.
-    IF s_vbeln-low IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_vbeln-low
-        IMPORTING output = s_vbeln-low.
-    ENDIF.
-    IF s_vbeln-high IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_vbeln-high
-        IMPORTING output = s_vbeln-high.
-    ENDIF.
-    MODIFY s_vbeln.
-  ENDLOOP.
-
-  LOOP AT s_kunnr.
-    IF s_kunnr-low IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_kunnr-low
-        IMPORTING output = s_kunnr-low.
-    ENDIF.
-    IF s_kunnr-high IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_kunnr-high
-        IMPORTING output = s_kunnr-high.
-    ENDIF.
-    MODIFY s_kunnr.
-  ENDLOOP.
-
-  SELECT k~bstkd, a~audat, a~auart, a~vbeln, p~posnr, a~kunnr
-    FROM vbak AS a
-    INNER JOIN vbap AS p ON a~vbeln = p~vbeln
-    LEFT OUTER JOIN vbkd AS k
-      ON p~vbeln = k~vbeln AND ( k~posnr = p~posnr OR k~posnr = '000000' )
-    WHERE a~audat IN @s_audat
-      AND a~auart IN @s_auart
-      AND a~vbeln IN @s_vbeln
-      AND p~posnr IN @s_posnr
-      AND a~kunnr IN @s_kunnr
-      AND k~bstkd IN @s_bstkd
-    INTO CORRESPONDING FIELDS OF TABLE @gt_out.
-
-  SORT gt_out BY vbeln posnr.
-  DELETE ADJACENT DUPLICATES FROM gt_out COMPARING vbeln posnr bstkd.
-ENDFORM.
-
-FORM display_alv.
-  DATA: lo_alv     TYPE REF TO cl_salv_table,
-        lo_columns TYPE REF TO cl_salv_columns_table,
-        lo_column  TYPE REF TO cl_salv_column_table,
-        lo_funcs   TYPE REF TO cl_salv_functions_list,
-        lx_msg     TYPE REF TO cx_salv_msg,
-        lx_not_fnd TYPE REF TO cx_salv_not_found.
-
-  IF gt_out IS INITIAL.
-    MESSAGE '查無符合條件的銷售憑證資料' TYPE 'S' DISPLAY LIKE 'W'.
-    RETURN.
-  ENDIF.
-
-  TRY.
-      cl_salv_table=&gt;factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
-      lo_funcs = lo_alv-&gt;get_functions( ).
-      lo_funcs-&gt;set_all( abap_true ).
-      lo_columns = lo_alv-&gt;get_columns( ).
-      lo_columns-&gt;set_optimize( abap_true ).
-
-      TRY.
-          lo_column ?= lo_columns-&gt;get_column( 'BSTKD' ).
-          lo_column-&gt;set_short_text( '客戶參考' ).
-          lo_column-&gt;set_medium_text( '客戶參考編號' ).
-          lo_column-&gt;set_long_text( '客戶參考編號' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'AUDAT' ).
-          lo_column-&gt;set_short_text( '憑證日期' ).
-          lo_column-&gt;set_medium_text( '憑證日期' ).
-          lo_column-&gt;set_long_text( '憑證日期' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'AUART' ).
-          lo_column-&gt;set_short_text( '單據類型' ).
-          lo_column-&gt;set_medium_text( '銷售憑證類型' ).
-          lo_column-&gt;set_long_text( '銷售憑證類型' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'VBELN' ).
-          lo_column-&gt;set_short_text( '銷售憑證' ).
-          lo_column-&gt;set_medium_text( '銷售憑證' ).
-          lo_column-&gt;set_long_text( '銷售憑證' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'POSNR' ).
-          lo_column-&gt;set_short_text( '項目' ).
-          lo_column-&gt;set_medium_text( '項目' ).
-          lo_column-&gt;set_long_text( '銷售憑證項目' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'KUNNR' ).
-          lo_column-&gt;set_short_text( '售達方' ).
-          lo_column-&gt;set_medium_text( '售達方' ).
-          lo_column-&gt;set_long_text( '售達方' ).
-        CATCH cx_salv_not_found INTO lx_not_fnd.
-      ENDTRY.
-
-      lo_alv-&gt;display( ).
-    CATCH cx_salv_msg INTO lx_msg.
-      MESSAGE lx_msg-&gt;get_text( ) TYPE 'E'.
-  ENDTRY.
-ENDFORM.</pre>
-    </div>
-
-    <div id="v3" class="panel">
-      <div class="note-box">
-        <strong>資料關聯重點：</strong> 透過 <code>LEFT OUTER JOIN kna1</code> 讀取客戶名稱（<code>NAME1</code>），並以 <code>LEFT OUTER JOIN makt ON p~matnr = m~matnr AND m~spras = @sy-langu</code> 依據目前登入語系帶出物料名稱（<code>MAKTX</code>），避免缺少主檔說明時訂單資料被過濾遺漏。
-      </div>
-      <div class="code-header">
-        <span>ZSD_SALES_DOC_REPORT_06_3.abap</span>
-        <button class="copy-btn" onclick="copyCode('code-v3', this)">複製程式碼</button>
-      </div>
-      <pre id="code-v3">*&amp;---------------------------------------------------------------------*
-*&amp; Report ZSD_SALES_DOC_REPORT_06_3
-*&amp;---------------------------------------------------------------------*
-REPORT zsd_sales_doc_report_06_3.
-
-TABLES: vbak, vbap, vbkd.
-
-TYPES: BEGIN OF ty_out,
-         bstkd TYPE vbkd-bstkd,   " 客戶參考編號
-         audat TYPE vbak-audat,   " 憑證日期
-         auart TYPE vbak-auart,   " 銷售憑證類型
-         vbeln TYPE vbak-vbeln,   " 銷售憑證
-         posnr TYPE vbap-posnr,   " 項目
-         kunnr TYPE vbak-kunnr,   " 售達方
-         name1 TYPE kna1-name1,   " 客戶名稱
-         matnr TYPE vbap-matnr,   " 物料編號
-         maktx TYPE makt-maktx,   " 物料名稱
-       END OF ty_out.
-
-DATA: gt_out TYPE STANDARD TABLE OF ty_out,
-      gs_out TYPE ty_out.
-
-SELECT-OPTIONS: s_bstkd FOR vbkd-bstkd,
-                s_audat FOR vbak-audat DEFAULT '20261005' TO '20261005',
-                s_auart FOR vbak-auart DEFAULT 'OR',
-                s_vbeln FOR vbak-vbeln,
-                s_posnr FOR vbap-posnr,
-                s_kunnr FOR vbak-kunnr.
-
-START-OF-SELECTION.
-  PERFORM get_data.
-  PERFORM display_alv.
-
-FORM get_data.
-  LOOP AT s_vbeln.
-    IF s_vbeln-low IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_vbeln-low
-        IMPORTING output = s_vbeln-low.
-    ENDIF.
-    IF s_vbeln-high IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_vbeln-high
-        IMPORTING output = s_vbeln-high.
-    ENDIF.
-    MODIFY s_vbeln.
-  ENDLOOP.
-
-  LOOP AT s_kunnr.
-    IF s_kunnr-low IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_kunnr-low
-        IMPORTING output = s_kunnr-low.
-    ENDIF.
-    IF s_kunnr-high IS NOT INITIAL.
-      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
-        EXPORTING input  = s_kunnr-high
-        IMPORTING output = s_kunnr-high.
-    ENDIF.
-    MODIFY s_kunnr.
-  ENDLOOP.
-
-  SELECT k~bstkd, a~audat, a~auart, a~vbeln, p~posnr, a~kunnr,
-         c~name1, p~matnr, m~maktx
-    FROM vbak AS a
-    INNER JOIN vbap AS p ON a~vbeln = p~vbeln
-    LEFT OUTER JOIN vbkd AS k
-      ON p~vbeln = k~vbeln AND ( k~posnr = p~posnr OR k~posnr = '000000' )
-    LEFT OUTER JOIN kna1 AS c ON a~kunnr = c~kunnr
-    LEFT OUTER JOIN makt AS m ON p~matnr = m~matnr AND m~spras = @sy-langu
-    WHERE a~audat IN @s_audat
-      AND a~auart IN @s_auart
-      AND a~vbeln IN @s_vbeln
-      AND p~posnr IN @s_posnr
-      AND a~kunnr IN @s_kunnr
-      AND k~bstkd IN @s_bstkd
-    INTO CORRESPONDING FIELDS OF TABLE @gt_out.
-
-  SORT gt_out BY vbeln posnr.
-  DELETE ADJACENT DUPLICATES FROM gt_out COMPARING vbeln posnr bstkd.
-ENDFORM.
-
-FORM display_alv.
-  DATA: lo_alv     TYPE REF TO cl_salv_table,
-        lo_columns TYPE REF TO cl_salv_columns_table,
-        lo_column  TYPE REF TO cl_salv_column_table,
-        lo_funcs   TYPE REF TO cl_salv_functions_list,
-        lx_msg     TYPE REF TO cx_salv_msg,
-        lx_not_fnd TYPE REF TO cx_salv_not_found.
-
-  IF gt_out IS INITIAL.
-    MESSAGE '查無符合條件的銷售憑證資料' TYPE 'S' DISPLAY LIKE 'W'.
-    RETURN.
-  ENDIF.
-
-  TRY.
-      cl_salv_table=&gt;factory( IMPORTING r_salv_table = lo_alv CHANGING t_table = gt_out ).
-      lo_funcs = lo_alv-&gt;get_functions( ).
-      lo_funcs-&gt;set_all( abap_true ).
-      lo_columns = lo_alv-&gt;get_columns( ).
-      lo_columns-&gt;set_optimize( abap_true ).
-
-      TRY.
-          lo_column ?= lo_columns-&gt;get_column( 'BSTKD' ).
-          lo_column-&gt;set_short_text( '客戶參考' ).
-          lo_column-&gt;set_medium_text( '客戶參考編號' ).
-          lo_column-&gt;set_long_text( '客戶參考編號' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'AUDAT' ).
-          lo_column-&gt;set_short_text( '憑證日期' ).
-          lo_column-&gt;set_medium_text( '憑證日期' ).
-          lo_column-&gt;set_long_text( '憑證日期' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'AUART' ).
-          lo_column-&gt;set_short_text( '單據類型' ).
-          lo_column-&gt;set_medium_text( '銷售憑證類型' ).
-          lo_column-&gt;set_long_text( '銷售憑證類型' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'VBELN' ).
-          lo_column-&gt;set_short_text( '銷售憑證' ).
-          lo_column-&gt;set_medium_text( '銷售憑證' ).
-          lo_column-&gt;set_long_text( '銷售憑證' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'POSNR' ).
-          lo_column-&gt;set_short_text( '項目' ).
-          lo_column-&gt;set_medium_text( '項目' ).
-          lo_column-&gt;set_long_text( '銷售憑證項目' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'KUNNR' ).
-          lo_column-&gt;set_short_text( '售達方' ).
-          lo_column-&gt;set_medium_text( '售達方' ).
-          lo_column-&gt;set_long_text( '售達方' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'NAME1' ).
-          lo_column-&gt;set_short_text( '客戶名稱' ).
-          lo_column-&gt;set_medium_text( '客戶名稱' ).
-          lo_column-&gt;set_long_text( '客戶名稱' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'MATNR' ).
-          lo_column-&gt;set_short_text( '物料編號' ).
-          lo_column-&gt;set_medium_text( '物料編號' ).
-          lo_column-&gt;set_long_text( '物料編號' ).
-
-          lo_column ?= lo_columns-&gt;get_column( 'MAKTX' ).
-          lo_column-&gt;set_short_text( '物料名稱' ).
-          lo_column-&gt;set_medium_text( '物料名稱' ).
-          lo_column-&gt;set_long_text( '物料名稱' ).
-        CATCH cx_salv_not_found INTO lx_not_fnd.
-      ENDTRY.
-
-      lo_alv-&gt;display( ).
-    CATCH cx_salv_msg INTO lx_msg.
-      MESSAGE lx_msg-&gt;get_text( ) TYPE 'E'.
+      MESSAGE lx_msg->get_text( ) TYPE 'E'.
   ENDTRY.
 ENDFORM.</pre>
     </div>
@@ -615,7 +894,7 @@ ENDFORM.</pre>
 </div>
 
 <footer>
-  [sharen sap abap] 學習筆記 &bull; Hosted on GitHub Pages
+  [sharen sap abap] 學習筆記 • Deployed on GitHub Pages & Cloudflare
 </footer>
 
 <script>
