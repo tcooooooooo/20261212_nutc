@@ -34,7 +34,7 @@
     header h1 { font-size: 2rem; letter-spacing: 0.5px; margin-bottom: 0.5rem; }
     header p { opacity: 0.92; font-size: 1rem; }
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 2rem auto;
       padding: 0 1.25rem;
     }
@@ -55,7 +55,7 @@
     }
     .overview-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 1rem;
     }
     .stage-box {
@@ -65,12 +65,13 @@
       background: #fafbfd;
     }
     .stage-box h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       color: var(--primary-dark);
       margin: 0.45rem 0;
+      word-break: break-all;
     }
     .stage-box p {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
     .badge {
@@ -92,11 +93,11 @@
       border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      padding: 0.6rem 1.1rem;
+      padding: 0.6rem 1.05rem;
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       transition: all 0.2s;
     }
     .tab-btn:hover { border-color: var(--primary); color: var(--primary); }
@@ -115,6 +116,7 @@
       margin-bottom: 1.1rem;
       font-size: 0.95rem;
     }
+    .code-block { margin-bottom: 1.25rem; }
     .code-header {
       display: flex;
       justify-content: space-between;
@@ -158,7 +160,7 @@
 
 <header>
   <h1>[sharen sap abap] 學習筆記</h1>
-  <p>SAP SD 銷售憑證 ALV 報表開發、自訂資料表維護與 Excel 批次匯入實戰紀錄</p>
+  <p>SAP SD 銷售憑證 ALV 報表開發、自訂資料表維護、Excel 批次匯入與程式模組化實戰紀錄</p>
 </header>
 
 <div class="container">
@@ -168,22 +170,27 @@
       <div class="stage-box">
         <span class="badge">V1 基礎查詢</span>
         <h3>ZSD_SALES_DOC_REPORT</h3>
-        <p>目錄：<code>01_ZSD_SALES_DOC_REPORT</code><br>串接 VBAK / VBAP / VBKD，前導零補齊與基礎 SALV 報表輸出。</p>
+        <p>串接 VBAK / VBAP / VBKD，處理銷售憑證與客戶前導零補齊，並以基礎 SALV 輸出報表。</p>
       </div>
       <div class="stage-box">
         <span class="badge">V2 畫面中文化</span>
         <h3>ZSD_SALES_DOC_REPORT_06_2</h3>
-        <p>目錄：<code>02_sales_traslation_CN</code><br>設定 ALV 中文欄位抬頭，透過 Selection Texts 維護選擇畫面中文。</p>
+        <p>設定 ALV 中文欄位抬頭，並透過 Selection Texts 維護選擇畫面的繁體中文標籤。</p>
       </div>
       <div class="stage-box">
         <span class="badge">V3 主檔擴充</span>
         <h3>ZSD_SALES_DOC_REPORT_06_3</h3>
-        <p>目錄：<code>03_addname_addmaterial</code><br>LEFT OUTER JOIN 串接 KNA1 客戶名稱與 MAKT 登入語系物料名稱。</p>
+        <p>使用 LEFT OUTER JOIN 串接 KNA1 客戶名稱與 MAKT 登入語系物料名稱。</p>
       </div>
       <div class="stage-box">
-        <span class="badge">V4 Excel 匯入與維護</span>
+        <span class="badge">V4 Excel 匯入單檔版</span>
         <h3>ZVA06_506_IMPORT_ALV</h3>
-        <p>目錄：<code>04_ZVA06_506_IMPORT_ALV</code><br>SE11 / SE54 建立 ZVA05_506 維護對話框，結合 CL_GUI_ALV_GRID 與 Excel 批次匯入。</p>
+        <p>建立 ZVA05_506 維護對話框，結合 CL_GUI_ALV_GRID 與實體「匯入 Excel」按鈕。</p>
+      </div>
+      <div class="stage-box">
+        <span class="badge">V5 模組化架構版</span>
+        <h3>ZVA06_506_IMPORT_ALV_2</h3>
+        <p>保留 V4 單檔版，將主程式拆分為 TOP / SEL / F01 三大模組與單一職責 FORM。</p>
       </div>
     </div>
   </div>
@@ -191,18 +198,386 @@
   <div class="card">
     <h2>程式碼與實戰排錯筆記</h2>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('v4', this)">V4：ZVA05_506 Excel 匯入與 ALV</button>
+      <button class="tab-btn active" onclick="switchTab('v5', this)">V5：模組化架構版（TOP / SEL / F01）</button>
+      <button class="tab-btn" onclick="switchTab('v4', this)">V4：Excel 匯入單檔版</button>
       <button class="tab-btn" onclick="switchTab('v3', this)">V3：客戶與物料主檔擴充</button>
       <button class="tab-btn" onclick="switchTab('v2', this)">V2：ALV 與畫面中文化</button>
       <button class="tab-btn" onclick="switchTab('v1', this)">V1：基礎銷售憑證報表</button>
     </div>
 
-    <div id="v4" class="panel active">
+    <div id="v5" class="panel active">
+      <div class="note-box">
+        <strong>模組化設計重點：</strong> 保留原有的單檔版 <code>ZVA06_506_IMPORT_ALV</code>，另行建立模組化主程式 <code>ZVA06_506_IMPORT_ALV_2</code>。在 ABAP 語法中，每行陳述句必須以半形句點（<code>.</code>）結尾，若希望程式名稱保持乾淨不直接黏上符號，可將句點獨立換行置於下一行。主程式僅負責串接事件流程，變數宣告集中於 <code>TOP</code>、按鈕介面獨立於 <code>SEL</code>，而挑檔、讀檔、日期與前導零轉換、寫入資料庫及 ALV 建置則全數拆分為單一職責的 <code>FORM</code> 置於 <code>F01</code> 中。
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>1. 主程式：ZVA06_506_IMPORT_ALV_2</span>
+          <button class="copy-btn" onclick="copyCode('code-v5-main', this)">複製程式碼</button>
+        </div>
+        <pre id="code-v5-main">*&---------------------------------------------------------------------*
+*& Report ZVA06_506_IMPORT_ALV_2
+*&---------------------------------------------------------------------*
+*& Description: 顯示 ZVA05_506 資料並提供 Excel 匯入按鈕（模組化版本）
+*&---------------------------------------------------------------------*
+REPORT zva06_506_import_alv_2
+.
+
+INCLUDE zva06_506_import_alv_2_top.  " 全域型別、資料表與變數宣告
+INCLUDE zva06_506_import_alv_2_sel.  " 選擇畫面與按鈕定義
+INCLUDE zva06_506_import_alv_2_f01.  " 事件處理與業務邏輯子常式
+
+INITIALIZATION.
+  PERFORM frm_init_screen.
+
+AT SELECTION-SCREEN OUTPUT.
+  PERFORM frm_init_alv.
+
+AT SELECTION-SCREEN.
+  PERFORM frm_handle_user_command.</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>2. 全域宣告模組：ZVA06_506_IMPORT_ALV_2_TOP</span>
+          <button class="copy-btn" onclick="copyCode('code-v5-top', this)">複製程式碼</button>
+        </div>
+        <pre id="code-v5-top">*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_TOP
+*&---------------------------------------------------------------------*
+TYPE-POOLS: icon, truxs.
+
+TABLES: sscrfields, zva05_506.
+
+TYPES: BEGIN OF ty_excel,
+         audat(50) TYPE c,
+         auart(50) TYPE c,
+         vbeln(50) TYPE c,
+         posnr(50) TYPE c,
+       END OF ty_excel.
+
+TYPES: tt_excel TYPE STANDARD TABLE OF ty_excel,
+       tt_save  TYPE STANDARD TABLE OF zva05_506.
+
+DATA: gt_out      TYPE STANDARD TABLE OF zva05_506,
+      go_dock     TYPE REF TO cl_gui_docking_container,
+      go_grid     TYPE REF TO cl_gui_alv_grid,
+      gt_fieldcat TYPE lvc_t_fcat,
+      gs_layout   TYPE lvc_s_layo.</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>3. 選擇畫面模組：ZVA06_506_IMPORT_ALV_2_SEL</span>
+          <button class="copy-btn" onclick="copyCode('code-v5-sel', this)">複製程式碼</button>
+        </div>
+        <pre id="code-v5-sel">*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_SEL
+*&---------------------------------------------------------------------*
+SELECTION-SCREEN FUNCTION KEY 1.
+
+SELECTION-SCREEN BEGIN OF LINE.
+  SELECTION-SCREEN PUSHBUTTON 1(22) pb_imp USER-COMMAND imp_xls.
+  SELECTION-SCREEN COMMENT 25(56) gv_hint.
+SELECTION-SCREEN END OF LINE.</pre>
+      </div>
+
+      <div class="code-block">
+        <div class="code-header">
+          <span>4. 業務邏輯模組：ZVA06_506_IMPORT_ALV_2_F01</span>
+          <button class="copy-btn" onclick="copyCode('code-v5-f01', this)">複製程式碼</button>
+        </div>
+        <pre id="code-v5-f01">*&---------------------------------------------------------------------*
+*& Include ZVA06_506_IMPORT_ALV_2_F01
+*&---------------------------------------------------------------------*
+
+FORM frm_init_screen.
+  DATA: ls_functxt TYPE smp_dyntxt.
+
+  ls_functxt-icon_id   = icon_import.
+  ls_functxt-icon_text = '匯入 Excel'.
+  ls_functxt-quickinfo = '選擇 Excel 檔案匯入 ZVA05_506'.
+  sscrfields-functxt_01 = ls_functxt.
+
+  CONCATENATE icon_import '匯入 Excel' INTO pb_imp SEPARATED BY space.
+  gv_hint = '點擊左側「匯入 Excel」按鈕上傳檔案，下方即時顯示 ZVA05_506 資料。'.
+ENDFORM.
+
+FORM frm_handle_user_command.
+  CASE sscrfields-ucomm.
+    WHEN 'FC01' OR 'IMP_XLS'.
+      CLEAR sscrfields-ucomm.
+      PERFORM frm_process_import.
+  ENDCASE.
+ENDFORM.
+
+FORM frm_process_import.
+  DATA: lv_filename TYPE rlgrap-filename,
+        lt_excel    TYPE tt_excel,
+        lt_save     TYPE tt_save,
+        lv_subrc    TYPE sy-subrc.
+
+  PERFORM frm_select_excel_file CHANGING lv_filename lv_subrc.
+  IF lv_subrc <> 0 OR lv_filename IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  PERFORM frm_read_excel_data USING lv_filename CHANGING lt_excel lv_subrc.
+  IF lv_subrc <> 0.
+    RETURN.
+  ENDIF.
+
+  PERFORM frm_convert_excel_data USING lt_excel CHANGING lt_save.
+  IF lt_save IS INITIAL.
+    MESSAGE 'Excel 檔案中沒有可匯入的有效資料列' TYPE 'S' DISPLAY LIKE 'W'.
+    RETURN.
+  ENDIF.
+
+  PERFORM frm_save_to_db USING lt_save CHANGING lv_subrc.
+  IF lv_subrc = 0.
+    PERFORM frm_load_data.
+    IF go_grid IS BOUND.
+      go_grid->refresh_table_display( ).
+    ENDIF.
+  ENDIF.
+ENDFORM.
+
+FORM frm_select_excel_file CHANGING cv_filename TYPE rlgrap-filename
+                                    cv_subrc    TYPE sy-subrc.
+  DATA: lt_files TYPE filetable,
+        ls_file  TYPE file_table,
+        lv_rc    TYPE i.
+
+  CLEAR: cv_filename, cv_subrc.
+
+  CALL METHOD cl_gui_frontend_services=>file_open_dialog
+    EXPORTING
+      window_title            = '請選擇要匯入的 Excel 檔案'
+      default_extension       = 'xlsx'
+      file_filter             = 'Excel 檔案 (*.xlsx;*.xls)|*.xlsx;*.xls|所有檔案 (*.*)|*.*'
+    CHANGING
+      file_table              = lt_files
+      rc                      = lv_rc
+    EXCEPTIONS
+      file_open_dialog_failed = 1
+      cntl_error              = 2
+      error_no_gui            = 3
+      not_supported_by_gui    = 4
+      OTHERS                  = 5.
+
+  IF sy-subrc <> 0 OR lt_files IS INITIAL.
+    cv_subrc = 4.
+    RETURN.
+  ENDIF.
+
+  READ TABLE lt_files INTO ls_file INDEX 1.
+  cv_filename = ls_file-filename.
+  cv_subrc    = 0.
+ENDFORM.
+
+FORM frm_read_excel_data USING    iv_filename TYPE rlgrap-filename
+                         CHANGING ct_excel    TYPE tt_excel
+                                  cv_subrc    TYPE sy-subrc.
+  DATA: lt_raw TYPE truxs_t_text_data.
+
+  CLEAR: ct_excel, cv_subrc.
+
+  CALL FUNCTION 'TEXT_CONVERT_XLS_TO_SAP'
+    EXPORTING
+      i_line_header        = 'X'
+      i_tab_raw_data       = lt_raw
+      i_filename           = iv_filename
+    TABLES
+      i_tab_converted_data = ct_excel
+    EXCEPTIONS
+      conversion_failed    = 1
+      OTHERS               = 2.
+
+  IF sy-subrc <> 0.
+    cv_subrc = sy-subrc.
+    MESSAGE '讀取 Excel 檔案失敗，請確認檔案未處於鎖定狀態或格式是否正確' TYPE 'E'.
+    RETURN.
+  ENDIF.
+
+  cv_subrc = 0.
+ENDFORM.
+
+FORM frm_convert_excel_data USING    it_excel TYPE tt_excel
+                            CHANGING ct_save  TYPE tt_save.
+  DATA: ls_excel TYPE ty_excel,
+        ls_save  TYPE zva05_506.
+
+  CLEAR ct_save.
+
+  LOOP AT it_excel INTO ls_excel.
+    IF ls_excel IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    CLEAR ls_save.
+
+    PERFORM frm_convert_date USING ls_excel-audat CHANGING ls_save-audat.
+    IF ls_save-audat IS INITIAL.
+      CONTINUE.
+    ENDIF.
+
+    CONDENSE ls_excel-auart NO-GAPS.
+    TRANSLATE ls_excel-auart TO UPPER CASE.
+    ls_save-auart = ls_excel-auart.
+
+    CONDENSE ls_excel-vbeln NO-GAPS.
+    IF ls_excel-vbeln IS NOT INITIAL.
+      CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+        EXPORTING
+          input  = ls_excel-vbeln
+        IMPORTING
+          output = ls_save-vbeln.
+    ENDIF.
+
+    CONDENSE ls_excel-posnr NO-GAPS.
+    IF ls_excel-posnr IS NOT INITIAL.
+      IF ls_excel-posnr CO '0123456789'.
+        UNPACK ls_excel-posnr TO ls_save-posnr.
+      ELSE.
+        CALL FUNCTION 'CONVERSION_EXIT_ALPHA_INPUT'
+          EXPORTING
+            input  = ls_excel-posnr
+          IMPORTING
+            output = ls_save-posnr.
+      ENDIF.
+    ENDIF.
+
+    APPEND ls_save TO ct_save.
+  ENDLOOP.
+ENDFORM.
+
+FORM frm_convert_date USING    iv_raw_date TYPE c
+                      CHANGING cv_audat    TYPE zva05_506-audat.
+  DATA: lv_str  TYPE string,
+        lv_y    TYPE string,
+        lv_m    TYPE string,
+        lv_d    TYPE string,
+        lv_days TYPE i,
+        lv_base TYPE d VALUE '18991230'.
+
+  CLEAR cv_audat.
+  lv_str = iv_raw_date.
+  CONDENSE lv_str NO-GAPS.
+
+  IF lv_str IS INITIAL.
+    RETURN.
+  ENDIF.
+
+  IF lv_str CA '/'.
+    SPLIT lv_str AT '/' INTO lv_y lv_m lv_d.
+    IF strlen( lv_m ) = 1.
+      CONCATENATE '0' lv_m INTO lv_m.
+    ENDIF.
+    IF strlen( lv_d ) = 1.
+      CONCATENATE '0' lv_d INTO lv_d.
+    ENDIF.
+    CONCATENATE lv_y lv_m lv_d INTO cv_audat.
+  ELSEIF lv_str CA '-'.
+    SPLIT lv_str AT '-' INTO lv_y lv_m lv_d.
+    IF strlen( lv_m ) = 1.
+      CONCATENATE '0' lv_m INTO lv_m.
+    ENDIF.
+    IF strlen( lv_d ) = 1.
+      CONCATENATE '0' lv_d INTO lv_d.
+    ENDIF.
+    CONCATENATE lv_y lv_m lv_d INTO cv_audat.
+  ELSEIF strlen( lv_str ) = 8 AND lv_str CO '0123456789'.
+    cv_audat = lv_str.
+  ELSEIF lv_str CO '0123456789'.
+    lv_days  = lv_str.
+    cv_audat = lv_base + lv_days.
+  ENDIF.
+ENDFORM.
+
+FORM frm_save_to_db USING    it_save  TYPE tt_save
+                    CHANGING cv_subrc TYPE sy-subrc.
+  DATA: lv_count TYPE i,
+        lv_msg   TYPE string.
+
+  MODIFY zva05_506 FROM TABLE it_save.
+  cv_subrc = sy-subrc.
+
+  IF cv_subrc = 0.
+    COMMIT WORK AND WAIT.
+    lv_count = lines( it_save ).
+    lv_msg = |成功匯入 { lv_count } 筆資料至 ZVA05_506！|.
+    MESSAGE lv_msg TYPE 'S'.
+  ELSE.
+    ROLLBACK WORK.
+    MESSAGE '寫入資料表 ZVA05_506 時發生錯誤' TYPE 'E'.
+  ENDIF.
+ENDFORM.
+
+FORM frm_init_alv.
+  PERFORM frm_load_data.
+
+  IF go_dock IS INITIAL.
+    CREATE OBJECT go_dock
+      EXPORTING
+        repid     = sy-repid
+        dynnr     = sy-dynnr
+        side      = cl_gui_docking_container=>dock_at_bottom
+        extension = 2000.
+
+    CREATE OBJECT go_grid
+      EXPORTING
+        i_parent = go_dock.
+
+    PERFORM frm_build_fieldcat.
+
+    gs_layout-zebra      = abap_true.
+    gs_layout-cwidth_opt = abap_true.
+
+    CALL METHOD go_grid->set_table_for_first_display
+      EXPORTING
+        is_layout       = gs_layout
+      CHANGING
+        it_outtab       = gt_out
+        it_fieldcatalog = gt_fieldcat.
+  ENDIF.
+ENDFORM.
+
+FORM frm_load_data.
+  CLEAR gt_out.
+  SELECT *
+    FROM zva05_506
+    INTO TABLE gt_out.
+
+  SORT gt_out BY audat vbeln posnr.
+ENDFORM.
+
+FORM frm_build_fieldcat.
+  CLEAR gt_fieldcat.
+  PERFORM frm_add_fcat USING 'AUDAT' '憑證日期'.
+  PERFORM frm_add_fcat USING 'AUART' '銷售憑證類型'.
+  PERFORM frm_add_fcat USING 'VBELN' '銷售憑證'.
+  PERFORM frm_add_fcat USING 'POSNR' '項目'.
+ENDFORM.
+
+FORM frm_add_fcat USING iv_fieldname TYPE lvc_s_fcat-fieldname
+                        iv_coltext   TYPE lvc_s_fcat-coltext.
+  DATA: ls_fcat TYPE lvc_s_fcat.
+
+  ls_fcat-fieldname = iv_fieldname.
+  ls_fcat-ref_table = 'ZVA05_506'.
+  ls_fcat-ref_field = iv_fieldname.
+  ls_fcat-coltext   = iv_coltext.
+  APPEND ls_fcat TO gt_fieldcat.
+ENDFORM.</pre>
+      </div>
+    </div>
+
+    <div id="v4" class="panel">
       <div class="note-box">
         <strong>實戰重點與排錯紀錄：</strong> 在 SE11 建立自訂資料表 <code>ZVA05_506</code> 後，若直接透過 SM30 維護出現 <code>SV037</code> 錯誤，需確認資料表設定為 <code>Display/Maintenance Allowed</code> 並啟動，再從 <strong>Utilities → Table Maintenance Generator</strong>（或交易碼 <code>SE54</code>）產生維護對話框。報表程式透過 <code>SELECTION-SCREEN PUSHBUTTON</code> 在畫面配置「匯入 Excel」實體按鈕，避免新版 SAP GUI 主題將工具列功能鍵收合；讀取 Excel 時使用 <code>TEXT_CONVERT_XLS_TO_SAP</code> 略過第一列標題，自動將斜線日期轉為 <code>YYYYMMDD</code> 並補齊 <code>VBELN</code> 與 <code>POSNR</code> 前導零，寫入資料庫後透過 <code>CL_GUI_DOCKING_CONTAINER</code> 與 <code>CL_GUI_ALV_GRID</code> 即時刷新顯示。
       </div>
       <div class="code-header">
-        <span>ZVA06_506_IMPORT_ALV.abap</span>
+        <span>ZVA06_506_IMPORT_ALV</span>
         <button class="copy-btn" onclick="copyCode('code-v4', this)">複製程式碼</button>
       </div>
       <pre id="code-v4">*&---------------------------------------------------------------------*
@@ -479,7 +854,7 @@ ENDFORM.</pre>
         <strong>資料關聯重點：</strong> 透過 <code>LEFT OUTER JOIN kna1</code> 讀取客戶名稱（<code>NAME1</code>），並以 <code>LEFT OUTER JOIN makt ON p~matnr = m~matnr AND m~spras = @sy-langu</code> 依據目前登入語系帶出物料名稱（<code>MAKTX</code>），避免缺少主檔說明時訂單資料被過濾遺漏。
       </div>
       <div class="code-header">
-        <span>ZSD_SALES_DOC_REPORT_06_3.abap</span>
+        <span>ZSD_SALES_DOC_REPORT_06_3</span>
         <button class="copy-btn" onclick="copyCode('code-v3', this)">複製程式碼</button>
       </div>
       <pre id="code-v3">*&---------------------------------------------------------------------*
@@ -644,7 +1019,7 @@ ENDFORM.</pre>
         <strong>排錯紀錄與重點：</strong> 不可在 ABAP 程式中直接對系統內部產生的 <code>%_S_XXXX_%_%_APP_%-%-TEXT</code> 賦值（會報 Unknown Field 語法錯誤）。條件畫面的中文標籤應在 SE38 選單 <strong>Goto → Text elements → Selection texts</strong> 維護；ALV 欄位抬頭則透過 <code>SET_SHORT_TEXT / SET_MEDIUM_TEXT / SET_LONG_TEXT</code> 設定。
       </div>
       <div class="code-header">
-        <span>ZSD_SALES_DOC_REPORT_06_2.abap</span>
+        <span>ZSD_SALES_DOC_REPORT_06_2</span>
         <button class="copy-btn" onclick="copyCode('code-v2', this)">複製程式碼</button>
       </div>
       <pre id="code-v2">*&---------------------------------------------------------------------*
@@ -788,7 +1163,7 @@ ENDFORM.</pre>
         <strong>學習重點：</strong> 使用 <code>CONVERSION_EXIT_ALPHA_INPUT</code> 處理銷售憑證（VBELN）與售達方（KUNNR）前導零補齊，並透過 <code>CL_SALV_TABLE=>FACTORY</code> 快速建立可匯出 Excel 的 ALV 報表。
       </div>
       <div class="code-header">
-        <span>ZSD_SALES_DOC_REPORT.abap</span>
+        <span>ZSD_SALES_DOC_REPORT</span>
         <button class="copy-btn" onclick="copyCode('code-v1', this)">複製程式碼</button>
       </div>
       <pre id="code-v1">*&---------------------------------------------------------------------*
